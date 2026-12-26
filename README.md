@@ -2,6 +2,14 @@
 
 India vs Australia in a looping T20 simulator. Node 22.16+, SQLite, native browser WebSockets and ws. No build step.
 
+## Live Demo
+
+https://krikbuzz-live-rpkh.onrender.com
+
+## GitHub Repository
+
+https://github.com/Vivegavarsha/krikbuzz-live
+
 ## 1. Prerequisites
 
 Use Git, Node.js 22.16 or later, npm, a writable project directory and a browser with WebSocket support. Check with `git --version`, `node -v` and `npm -v`. Tested with Node 22.16.0 and npm 10.9.2 on Windows. SQLite is built into Node.
@@ -47,12 +55,12 @@ Run `npm test` from the project root. It runs `node --test test.mjs restart.test
 
 GET /api/health, /api/matches, /api/matches/demo/balls?since=0, /api/matches/demo/leaderboard and /api/matches/demo/chat are public. POST JSON to /api/auth/signup with email, password (8+ characters), name or /api/auth/login with email and password. Use the returned token as Authorization Bearer for POST requests under /api/matches/demo/.
 
-| Route | JSON fields | Result |
-|---|---|---|
+| Route       | JSON fields                           | Result                                                       |
+| ----------- | ------------------------------------- | ------------------------------------------------------------ |
 | predictions | innings, over, bucket, optional round | One pick per user per round and over. Buckets 0-5, 6-10, 11+ |
-| chat | text | Four attempts per ten seconds per user, 240 characters |
-| ask | question | answer, seq, source |
-| simulate | empty object | Admin advances one delivery |
+| chat        | text                                  | Four attempts per ten seconds per user, 240 characters       |
+| ask         | question                              | answer, seq, source                                          |
+| simulate    | empty object                          | Admin advances one delivery                                  |
 
 The first run seeds 46 events. Sequence numbers continue across innings and rounds. A wide adds a run without consuming a ball. The first delivery locks its over, even a wide. Each over settles atomically with its closing ball. Exact picks earn 10, adjacent picks 3, others 0. The top 100 accumulate across rounds.
 
@@ -63,7 +71,6 @@ The model can select only a server-authored fact or line. Invalid model output, 
 ## Capacity
 
 The load test uses 50 local sockets with three replayed events each and twelve live deliveries each. It does not measure hosted latency. At 100,000 fans, synchronous fan-out, socket buffers, full-history replay and database contention become bottlenecks. Use a single simulator writer, bounded replay pages, shared durable storage, Redis pub/sub across gateway instances with sequence gap repair, distributed rate limits and separate model workers. The default launch runs one instance. Monitor database growth and archive old rounds before sustained use.
-
 
 ## Known limitations and optional services
 
