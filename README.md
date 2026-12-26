@@ -19,7 +19,7 @@ Use Git, Node.js 22.16 or later, npm, a writable project directory and a browser
 Skip the first two commands if already in the project root. A fresh install requires registry access or a populated npm cache. Skip npm ci when reusing verified matching dependencies because it replaces node_modules.
 
 ```sh
-git clone https://github.com/karthikeyan-2023/krikbuzz-live.git
+git clone https://github.com/Vivegavarsha/krikbuzz-live.git
 cd krikbuzz-live
 npm ci
 ```
